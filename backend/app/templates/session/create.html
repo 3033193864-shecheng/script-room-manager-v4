@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}新建场次{% endblock %}
+{% block content %}
+<h2>新建场次</h2>
+<div class="card">
+<form method="post">
+<div class="form-group"><label>选择剧本</label>
+<select name="script_id">
+{% for s in scripts %}<option value="{{ s.id }}">{{ s.title }} ({{ s.player_count }})</option>{% endfor %}
+</select></div>
+<div class="form-group"><label>选择房间</label>
+<select name="room_id">
+{% for r in rooms %}<option value="{{ r.id }}">{{ r.name }} (容纳{{ r.capacity }}人)</option>{% endfor %}
+</select></div>
+<div class="form-group"><label>选择DM</label>
+<select name="host_id">
+{% for h in hosts %}<option value="{{ h.id }}">{{ h.name }}</option>{% endfor %}
+</select></div>
+<div class="form-group"><label>开场时间</label><input name="start_time" type="datetime-local" required></div>
+<button class="btn btn-primary">创建场次</button>
+<a href="/session/" class="btn btn-warning">返回</a>
+</form>
+</div>
+{% endblock %}

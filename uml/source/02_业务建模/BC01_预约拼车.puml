@@ -1,0 +1,36 @@
+@startuml BC01_预约拼车
+
+left to right direction
+skinparam packageStyle rectangle
+
+actor "顾客" as Customer
+actor "会员" as Member
+actor "前台" as Receptionist
+
+rectangle "BC01 预约拼车" {
+    usecase "浏览可预约场次" as UC01
+    usecase "创建预约" as UC02
+    usecase "取消预约" as UC03
+    usecase "签到到场" as UC04
+    usecase "发起拼车" as UC05
+    usecase "加入拼车" as UC06
+    usecase "结束拼车" as UC07
+}
+
+Customer --> UC01
+Customer --> UC02
+Customer --> UC05
+Customer --> UC06
+
+Member --> UC01
+Member --> UC02
+
+Receptionist --> UC02
+Receptionist --> UC03
+Receptionist --> UC04
+Receptionist --> UC07
+
+UC02 ..> UC01 : <<include>>
+UC06 ..> UC05 : <<extend>>
+
+@enduml

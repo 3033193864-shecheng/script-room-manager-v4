@@ -1,0 +1,78 @@
+@startuml 业务用例模型
+
+left to right direction
+skinparam packageStyle rectangle
+
+actor "顾客" as Customer
+actor "会员" as Member
+actor "DM/主持人" as DM
+actor "店长" as Manager
+actor "前台" as Receptionist
+
+rectangle "剧本杀&密室门店综合管理系统" {
+    
+    package "BC01 预约拼车" {
+        usecase "预约场次" as UC_Book
+        usecase "拼车组队" as UC_Carpool
+        usecase "取消预约" as UC_CancelBook
+        usecase "签到到场" as UC_CheckIn
+    }
+    
+    package "BC02 DM排班" {
+        usecase "查看排班" as UC_ViewSchedule
+        usecase "安排排班" as UC_ArrangeSchedule
+        usecase "DM签到" as UC_DMSignIn
+    }
+    
+    package "BC03 开场结算" {
+        usecase "开场" as UC_StartSession
+        usecase "结束场次" as UC_EndSession
+        usecase "离场结算" as UC_Settle
+        usecase "评价" as UC_Review
+    }
+    
+    package "BC04 库存管理" {
+        usecase "剧本管理" as UC_ManageScript
+        usecase "道具库存" as UC_ManageInventory
+        usecase "房间管理" as UC_ManageRoom
+    }
+    
+    package "BC05 会员积分" {
+        usecase "会员注册" as UC_Register
+        usecase "充值" as UC_Recharge
+        usecase "积分兑换" as UC_ExchangePoints
+    }
+    
+    package "BC06 营收统计" {
+        usecase "查看统计" as UC_ViewStats
+        usecase "导出报表" as UC_ExportReport
+    }
+}
+
+Customer --> UC_Book
+Customer --> UC_Carpool
+Customer --> UC_CheckIn
+Customer --> UC_Review
+
+Member --> UC_Book
+Member --> UC_Recharge
+Member --> UC_ExchangePoints
+
+DM --> UC_ViewSchedule
+DM --> UC_DMSignIn
+DM --> UC_StartSession
+DM --> UC_EndSession
+
+Receptionist --> UC_Book
+Receptionist --> UC_CheckIn
+Receptionist --> UC_Settle
+Receptionist --> UC_Register
+
+Manager --> UC_ArrangeSchedule
+Manager --> UC_ManageScript
+Manager --> UC_ManageRoom
+Manager --> UC_ManageInventory
+Manager --> UC_ViewStats
+Manager --> UC_ExportReport
+
+@enduml

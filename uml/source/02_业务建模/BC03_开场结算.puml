@@ -1,0 +1,35 @@
+@startuml BC03_开场结算
+
+left to right direction
+skinparam packageStyle rectangle
+
+actor "DM" as DM
+actor "前台" as Receptionist
+actor "会员" as Member
+
+rectangle "BC03 开场结算" {
+    usecase "开场" as UC01
+    usecase "签到到场" as UC02
+    usecase "结束场次" as UC03
+    usecase "计算费用" as UC04
+    usecase "离场结算" as UC05
+    usecase "积分累计" as UC06
+    usecase "提交评价" as UC07
+}
+
+DM --> UC01
+DM --> UC03
+
+Receptionist --> UC02
+Receptionist --> UC04
+Receptionist --> UC05
+
+Member --> UC07
+
+UC01 ..> UC02 : <<include>>
+UC03 ..> UC04 : <<include>>
+UC05 ..> UC04 : <<include>>
+UC05 ..> UC06 : <<extend>>
+UC03 ..> UC07 : <<extend>>
+
+@enduml

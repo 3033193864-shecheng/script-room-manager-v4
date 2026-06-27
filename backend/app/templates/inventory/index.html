@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}库存管理{% endblock %}
+{% block content %}
+<h2>库存管理 <a href="/inventory/create" class="btn btn-primary">+ 新增库存</a></h2>
+<div class="card">
+<table>
+<tr><th>ID</th><th>关联剧本</th><th>道具名称</th><th>数量</th><th>状态</th><th>操作</th></tr>
+{% for i in items %}
+<tr>
+<td>{{ i.id }}</td>
+<td>{{ i.script.title if i.script else '-' }}</td>
+<td>{{ i.item_name }}</td>
+<td>{{ i.quantity }}</td>
+<td><span class="badge {% if i.status=='正常' %}badge-green{% else %}badge-red{% endif %}">{{ i.status }}</span></td>
+<td class="actions">
+<a href="/inventory/{{ i.id }}/edit" class="btn btn-primary btn-sm">编辑</a>
+<form method="post" action="/inventory/{{ i.id }}/delete" style="display:inline"><button class="btn btn-danger btn-sm">删除</button></form>
+</td>
+</tr>
+{% endfor %}
+</table>
+</div>
+{% endblock %}

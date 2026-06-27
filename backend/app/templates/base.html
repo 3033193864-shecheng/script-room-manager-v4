@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}剧本杀&密室门店管理系统{% endblock %}</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, "Microsoft YaHei", sans-serif; background: #f5f7fa; color: #333; }
+        .navbar { background: #2c3e50; color: #fff; padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; }
+        .navbar h1 { font-size: 18px; }
+        .navbar a { color: #ecf0f1; text-decoration: none; margin-left: 16px; font-size: 14px; }
+        .navbar a:hover { color: #3498db; }
+        .container { max-width: 1100px; margin: 20px auto; padding: 0 16px; }
+        .card { background: #fff; border-radius: 8px; padding: 20px; margin-bottom: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+        h2 { font-size: 20px; margin-bottom: 16px; color: #2c3e50; }
+        h3 { font-size: 16px; margin-bottom: 12px; color: #34495e; }
+        table { width: 100%; border-collapse: collapse; margin: 12px 0; }
+        th, td { padding: 10px 12px; border-bottom: 1px solid #eee; text-align: left; font-size: 14px; }
+        th { background: #f8f9fa; color: #555; font-weight: 600; }
+        tr:hover { background: #fafbfc; }
+        .btn { display: inline-block; padding: 8px 16px; border: none; border-radius: 4px; cursor: pointer; text-decoration: none; font-size: 14px; margin: 2px; }
+        .btn-primary { background: #3498db; color: #fff; }
+        .btn-danger { background: #e74c3c; color: #fff; }
+        .btn-success { background: #27ae60; color: #fff; }
+        .btn-warning { background: #f39c12; color: #fff; }
+        .btn-sm { padding: 4px 10px; font-size: 12px; }
+        .btn:hover { opacity: 0.85; }
+        .form-group { margin-bottom: 14px; }
+        .form-group label { display: block; margin-bottom: 4px; font-size: 14px; color: #555; }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%; padding: 8px 12px; border: 1px solid #ddd; border-radius: 4px; font-size: 14px;
+        }
+        .form-group textarea { height: 80px; resize: vertical; }
+        .flash-messages { margin: 12px 0; }
+        .flash-messages .alert { padding: 10px 16px; border-radius: 4px; background: #d4edda; color: #155724; margin-bottom: 8px; }
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 20px; }
+        .stat-card { background: #fff; border-radius: 8px; padding: 20px; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+        .stat-card .value { font-size: 28px; font-weight: 700; color: #2c3e50; }
+        .stat-card .label { font-size: 13px; color: #999; margin-top: 4px; }
+        .badge { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 12px; }
+        .badge-green { background: #d4edda; color: #155724; }
+        .badge-yellow { background: #fff3cd; color: #856404; }
+        .badge-red { background: #f8d7da; color: #721c24; }
+        .badge-blue { background: #d1ecf1; color: #0c5460; }
+        .actions { white-space: nowrap; }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <h1>🎭 剧本杀 & 密室门店管理系统</h1>
+        <div>
+            <a href="/">首页</a>
+            <a href="/booking/">预约场次</a>
+            <a href="/carpool/">拼车组队</a>
+            <a href="/session/">场次运营</a>
+            <a href="/schedule/">排班管理</a>
+            <a href="/settlement/">离场结算</a>
+            <a href="/review/">评价</a>
+            <a href="/member/">会员积分</a>
+            <a href="/statistics/">营收统计</a>
+            <a href="/script/">剧本</a>
+            <a href="/room/">房间</a>
+            <a href="/host/">DM</a>
+            <a href="/inventory/">库存</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        {% with messages = get_flashed_messages() %}
+        {% if messages %}
+        <div class="flash-messages">
+            {% for msg in messages %}
+            <div class="alert">{{ msg }}</div>
+            {% endfor %}
+        </div>
+        {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>

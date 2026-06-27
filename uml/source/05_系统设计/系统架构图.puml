@@ -1,0 +1,99 @@
+@startuml 系统架构图
+
+skinparam componentStyle rectangle
+
+package "前端层 (Frontend)" {
+    [Vue 3 SPA] as Vue
+    [Vue Router] as Router
+    [Pinia Store] as Store
+    [Element Plus UI] as UI
+    [Axios HTTP] as Axios
+}
+
+package "后端层 (Backend - Flask)" {
+    package "路由层 (Routes)" {
+        [BookingRoutes] as BR
+        [CarpoolRoutes] as CR
+        [SessionRoutes] as SR
+        [ScheduleRoutes] as SchR
+        [SettlementRoutes] as StR
+        [ReviewRoutes] as RR
+        [MemberRoutes] as MR
+        [StatisticsRoutes] as StatR
+        [AuthRoutes] as AR
+        [ScriptRoutes] as ScrR
+        [RoomRoutes] as RooR
+        [HostRoutes] as HR
+        [InventoryRoutes] as IR
+    }
+
+    package "控制层 (Controller)" {
+        [BookingController] as BC
+        [CarpoolController] as CC
+        [SessionController] as SC
+        [其他Controller...] as OC
+    }
+
+    package "业务逻辑层 (Service)" {
+        [BookingService] as BS
+        [CarpoolService] as CS
+        [SessionService] as SS
+        [其他Service...] as OS
+    }
+
+    package "数据访问层 (Repository)" {
+        [BookingRepository] as BRepo
+        [CarpoolRepository] as CRepo
+        [其他Repository...] as ORepo
+    }
+
+    package "模型层 (Model)" {
+        [SQLAlchemy Models] as Models
+    }
+}
+
+package "数据层" {
+    database "SQLite" as DB
+}
+
+package "基础设施" {
+    [Flask App] as Flask
+    [SQLAlchemy ORM] as ORM
+    [Jinja2 Templates] as Templates
+}
+
+Vue --> Router
+Vue --> Store
+Vue --> Axios
+Vue --> UI
+
+Axios --> BR : HTTP
+Axios --> CR : HTTP
+Axios --> SR : HTTP
+
+BR --> BC
+CR --> CC
+SR --> SC
+
+BC --> BS
+CC --> CS
+SC --> SS
+
+BS --> BRepo
+CS --> CRepo
+SS --> ORepo
+
+BRepo --> Models
+CRepo --> Models
+ORepo --> Models
+
+Models --> ORM
+ORM --> DB
+
+Flask --> BR
+Flask --> CR
+Flask --> SR
+BR --> Templates
+CR --> Templates
+
+@enduml

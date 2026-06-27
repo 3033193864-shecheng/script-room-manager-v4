@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}场次运营{% endblock %}
+{% block content %}
+<h2>场次运营 <a href="/session/create" class="btn btn-primary">+ 新建场次</a></h2>
+<div class="card">
+<table>
+<tr><th>ID</th><th>剧本</th><th>房间</th><th>DM</th><th>开场时间</th><th>人数</th><th>状态</th><th>操作</th></tr>
+{% for s in sessions %}
+<tr>
+<td>{{ s.id }}</td>
+<td>{{ s.script.title if s.script else '-' }}</td>
+<td>{{ s.room.name if s.room else '-' }}</td>
+<td>{{ s.host.name if s.host else '-' }}</td>
+<td>{{ s.start_time.strftime('%m-%d %H:%M') if s.start_time else '-' }}</td>
+<td>{{ s.player_count }}</td>
+<td>
+{% if s.status == '待开场' %}<span class="badge badge-green">{{ s.status }}</span>
+{% elif s.status == '进行中' %}<span class="badge badge-blue">{{ s.status }}</span>
+{% else %}<span class="badge badge-yellow">{{ s.status }}</span>{% endif %}
+</td>
+<td class="actions">
+{% if s.status == '待开场' %}
+<a href="/session/{{ s.id }}/checkin" class="btn btn-success btn-sm">签到</a>
+<form method="post" action="/session/{{ s.id }}/start" style="display:inline"><button class="btn btn-primary btn-sm">开场</button></form>
+{% elif s.status == '进行中' %}
+<form method="post" action="/session/{{ s.id }}/end" style="display:inline"><button class="btn btn-danger btn-sm">结束</button></form>
+{% endif %}
+{% if s.status == '已结束' %}
+<a href="/settlement/create/{{ s.id }}" class="btn btn-warning btn-sm">结算</a>
+<a href="/review/create/{{ s.id }}" class="btn btn-success btn-sm">评价</a>
+{% endif %}
+</td>
+</tr>
+{% endfor %}
+</table>
+</div>
+{% endblock %}

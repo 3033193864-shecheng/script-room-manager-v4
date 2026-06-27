@@ -1,0 +1,177 @@
+@startuml 实体类图
+
+skinparam classAttributeIconSize 0
+
+class Player {
+    +id: int
+    +nickname: str
+    +phone: str
+    +gender: str
+    +note: str
+    +created_at: datetime
+    +updated_at: datetime
+}
+
+class Member {
+    +id: int
+    +name: str
+    +phone: str
+    +level: str
+    +balance: float
+    +total_points: int
+    +gender: str
+    +created_at: datetime
+    +updated_at: datetime
+}
+
+class Host {
+    +id: int
+    +name: str
+    +phone: str
+    +skill_tags: str
+    +status: str
+    +created_at: datetime
+    +updated_at: datetime
+}
+
+class Room {
+    +id: int
+    +name: str
+    +room_type: str
+    +capacity: int
+    +status: str
+    +created_at: datetime
+    +updated_at: datetime
+}
+
+class Script {
+    +id: int
+    +title: str
+    +script_type: str
+    +player_count: str
+    +difficulty: str
+    +duration: int
+    +price: float
+    +created_at: datetime
+    +updated_at: datetime
+}
+
+class Session {
+    +id: int
+    +script_id: int
+    +room_id: int
+    +host_id: int
+    +start_time: datetime
+    +end_time: datetime
+    +status: str
+    +player_count: int
+    +created_at: datetime
+    +updated_at: datetime
+}
+
+class Booking {
+    +id: int
+    +session_id: int
+    +player_id: int
+    +member_id: int
+    +team_id: int
+    +player_name: str
+    +phone: str
+    +player_num: int
+    +status: str
+    +created_at: datetime
+    +updated_at: datetime
+}
+
+class Team {
+    +id: int
+    +session_id: int
+    +leader_name: str
+    +target_num: int
+    +current_num: int
+    +status: str
+    +created_at: datetime
+    +updated_at: datetime
+}
+
+class Schedule {
+    +id: int
+    +host_id: int
+    +room_id: int
+    +work_date: date
+    +shift: str
+    +status: str
+    +created_at: datetime
+    +updated_at: datetime
+}
+
+class Review {
+    +id: int
+    +session_id: int
+    +reviewer_name: str
+    +rating: int
+    +content: str
+    +created_at: datetime
+    +updated_at: datetime
+}
+
+class Inventory {
+    +id: int
+    +script_id: int
+    +item_name: str
+    +quantity: int
+    +status: str
+    +created_at: datetime
+    +updated_at: datetime
+}
+
+class Settlement {
+    +id: int
+    +session_id: int
+    +total_amount: float
+    +discount: float
+    +actual_amount: float
+    +pay_method: str
+    +points_earned: int
+    +note: str
+    +created_at: datetime
+    +updated_at: datetime
+}
+
+class Point {
+    +id: int
+    +member_id: int
+    +change_amount: int
+    +reason: str
+    +balance_after: int
+    +created_at: datetime
+    +updated_at: datetime
+}
+
+class Statistics {
+    +id: int
+    +stat_date: date
+    +session_count: int
+    +player_count: int
+    +total_revenue: float
+    +avg_per_player: float
+    +created_at: datetime
+    +updated_at: datetime
+}
+
+Script "1" -- "0..*" Session : 被安排
+Room "1" -- "0..*" Session : 使用
+Host "1" -- "0..*" Session : 主持
+Session "1" -- "0..*" Booking : 预约
+Player "1" -- "0..*" Booking : 预约
+Member "1" -- "0..*" Booking : 预约
+Team "1" -- "0..*" Booking : 包含
+Session "1" -- "0..*" Team : 拼车
+Host "1" -- "0..*" Schedule : 排班
+Room "1" -- "0..*" Schedule : 排班
+Session "1" -- "0..*" Settlement : 结算
+Session "1" -- "0..*" Review : 评价
+Script "1" -- "0..*" Inventory : 库存
+Member "1" -- "0..*" Point : 积分流水
+
+@enduml

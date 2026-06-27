@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}编辑剧本{% endblock %}
+{% block content %}
+<h2>编辑剧本</h2>
+<div class="card">
+<form method="post">
+<div class="form-group"><label>剧本名</label><input name="title" value="{{ script.title }}" required></div>
+<div class="form-group"><label>类型</label>
+<select name="script_type">
+<option {% if script.script_type=='推理' %}selected{% endif %}>推理</option>
+<option {% if script.script_type=='情感' %}selected{% endif %}>情感</option>
+<option {% if script.script_type=='恐怖' %}selected{% endif %}>恐怖</option>
+<option {% if script.script_type=='密室' %}selected{% endif %}>密室</option>
+<option {% if script.script_type=='阵营' %}selected{% endif %}>阵营</option>
+</select></div>
+<div class="form-group"><label>人数</label><input name="player_count" value="{{ script.player_count }}"></div>
+<div class="form-group"><label>难度</label>
+<select name="difficulty">
+<option {% if script.difficulty=='简单' %}selected{% endif %}>简单</option>
+<option {% if script.difficulty=='中等' %}selected{% endif %}>中等</option>
+<option {% if script.difficulty=='困难' %}selected{% endif %}>困难</option>
+</select></div>
+<div class="form-group"><label>时长(分钟)</label><input name="duration" type="number" value="{{ script.duration }}"></div>
+<div class="form-group"><label>单价(元)</label><input name="price" type="number" step="0.01" value="{{ script.price }}"></div>
+<button class="btn btn-primary">保存修改</button>
+<a href="/script/" class="btn btn-warning">返回</a>
+</form>
+</div>
+{% endblock %}

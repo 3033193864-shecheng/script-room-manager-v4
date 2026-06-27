@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}房间管理{% endblock %}
+{% block content %}
+<h2>房间管理 <a href="/room/create" class="btn btn-primary">+ 新增房间</a></h2>
+<div class="card">
+<table>
+<tr><th>ID</th><th>房间名</th><th>类型</th><th>容量</th><th>状态</th><th>操作</th></tr>
+{% for r in rooms %}
+<tr>
+<td>{{ r.id }}</td>
+<td>{{ r.name }}</td>
+<td>{{ r.room_type }}</td>
+<td>{{ r.capacity }}人</td>
+<td><span class="badge {% if r.status=='可用' %}badge-green{% else %}badge-red{% endif %}">{{ r.status }}</span></td>
+<td class="actions">
+<a href="/room/{{ r.id }}/edit" class="btn btn-primary btn-sm">编辑</a>
+<form method="post" action="/room/{{ r.id }}/toggle" style="display:inline"><button class="btn btn-warning btn-sm">切换状态</button></form>
+</td>
+</tr>
+{% endfor %}
+</table>
+</div>
+{% endblock %}

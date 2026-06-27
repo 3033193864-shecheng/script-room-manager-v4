@@ -1,0 +1,50 @@
+@startuml UC03_预约场次
+
+actor "顾客" as Customer
+participant "前端界面" as UI
+participant "预约控制器" as Ctrl
+participant "预约服务" as Svc
+participant "预约仓储" as Repo
+database "数据库" as DB
+
+Customer -> UI: 选择场次，填写预约信息
+activate UI
+
+UI -> Ctrl: POST /booking/create
+activate Ctrl
+
+Ctrl -> Svc: create_booking(data)
+activate Svc
+
+Svc -> Repo: 查找场次(session_id)
+activate Repo
+Repo -> DB: SELECT * FROM session WHERE id=?
+DB --> Repo: 场次信息
+Repo --> Svc: session对象
+deactivate Repo
+
+alt 场次状态不是"待开场"
+    Svc --> Ctrl: 错误-场次不可预约
+    Ctrl --> UI: 提示不可预约
+else 场次可预约
+    Svc -> Repo: 查找/创建玩家(phone)
+    Repo -> DB: SELECT/INSERT player
+    DB --> Repo: player对象
+    Repo --> Svc: player
+    
+    Svc -> Repo: 创建预约记录
+    Repo -> DB: INSERT INTO booking
+    DB --> Repo: booking对象
+    Repo --> Svc: booking
+    deactivate Repo
+    
+    Svc --> Ctrl: 预约成功
+    deactivate Svc
+    Ctrl --> UI: 重定向到预约列表
+    deactivate Ctrl
+    UI --> Customer: 显示预约成功
+end
+
+deactivate UI
+
+@enduml

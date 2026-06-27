@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}编辑库存{% endblock %}
+{% block content %}
+<h2>编辑库存</h2>
+<div class="card">
+<form method="post">
+<div class="form-group"><label>道具名称</label><input name="item_name" value="{{ item.item_name }}" required></div>
+<div class="form-group"><label>数量</label><input name="quantity" type="number" value="{{ item.quantity }}"></div>
+<div class="form-group"><label>状态</label>
+<select name="status">
+<option {% if item.status=='正常' %}selected{% endif %}>正常</option>
+<option {% if item.status=='损坏' %}selected{% endif %}>损坏</option>
+<option {% if item.status=='缺失' %}selected{% endif %}>缺失</option>
+</select></div>
+<button class="btn btn-primary">保存修改</button>
+<a href="/inventory/" class="btn btn-warning">返回</a>
+</form>
+</div>
+{% endblock %}

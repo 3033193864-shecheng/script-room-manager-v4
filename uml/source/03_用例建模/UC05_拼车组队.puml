@@ -1,0 +1,48 @@
+@startuml UC05_拼车组队
+
+actor "顾客" as Customer
+participant "前端界面" as UI
+participant "拼车控制器" as Ctrl
+participant "拼车服务" as Svc
+participant "队伍仓储" as TeamRepo
+participant "预约仓储" as BookRepo
+database "数据库" as DB
+
+== 发起拼车 ==
+Customer -> UI: 选择场次，填写队伍信息
+UI -> Ctrl: POST /carpool/create
+Ctrl -> Svc: create_team(session_id, leader, target_num)
+Svc -> TeamRepo: 创建队伍
+TeamRepo -> DB: INSERT INTO team (current_num=1)
+DB --> TeamRepo: team
+TeamRepo --> Svc: team
+Svc --> Ctrl: 发起成功
+Ctrl --> UI: 重定向
+
+== 加入拼车 ==
+Customer -> UI: 选择队伍，填写个人信息
+UI -> Ctrl: POST /carpool/{team_id}/join
+Ctrl -> Svc: join_team(team_id, player_info, join_num)
+
+Svc -> TeamRepo: 获取队伍
+TeamRepo -> DB: SELECT team
+DB --> TeamRepo: team
+TeamRepo --> Svc: team
+
+alt 队伍已满员
+    Svc --> Ctrl: 错误-队伍已满
+else 可以加入
+    Svc -> BookRepo: 创建预约记录
+    BookRepo -> DB: INSERT INTO booking
+    Svc -> Svc: current_num += join_num
+    alt current_num >= target_num
+        Svc -> Svc: status = "已满员"
+    end
+    Svc -> TeamRepo: 更新队伍
+    TeamRepo -> DB: UPDATE team
+    Svc --> Ctrl: 加入成功
+end
+
+Ctrl --> UI: 显示结果
+
+@enduml

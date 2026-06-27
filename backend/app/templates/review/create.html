@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}提交评价{% endblock %}
+{% block content %}
+<h2>提交评价 - 场次{{ session_id }}</h2>
+<div class="card">
+<form method="post">
+<div class="form-group"><label>评价人</label><input name="reviewer_name" required></div>
+<div class="form-group"><label>评分</label>
+<select name="rating"><option value="5">⭐⭐⭐⭐⭐ 非常满意</option><option value="4">⭐⭐⭐⭐ 满意</option><option value="3">⭐⭐⭐ 一般</option><option value="2">⭐⭐ 不满意</option><option value="1">⭐ 很不满意</option></select></div>
+<div class="form-group"><label>评价内容</label><textarea name="content"></textarea></div>
+<button class="btn btn-primary">提交评价</button>
+<a href="/review/" class="btn btn-warning">返回</a>
+</form>
+</div>
+{% endblock %}

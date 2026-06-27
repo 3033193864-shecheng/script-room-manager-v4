@@ -1,0 +1,33 @@
+@startuml BC04_库存管理
+
+left to right direction
+skinparam packageStyle rectangle
+
+actor "店长" as Manager
+actor "前台" as Receptionist
+
+rectangle "BC04 库存管理" {
+    usecase "添加剧本" as UC01
+    usecase "修改剧本信息" as UC02
+    usecase "删除剧本" as UC03
+    usecase "添加道具" as UC04
+    usecase "修改道具状态" as UC05
+    usecase "查看库存" as UC06
+    usecase "添加房间" as UC07
+    usecase "修改房间状态" as UC08
+}
+
+Manager --> UC01
+Manager --> UC02
+Manager --> UC03
+Manager --> UC04
+Manager --> UC05
+Manager --> UC07
+Manager --> UC08
+
+Receptionist --> UC06
+
+UC04 ..> UC06 : <<include>>
+UC05 ..> UC06 : <<include>>
+
+@enduml

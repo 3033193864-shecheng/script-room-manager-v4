@@ -1,0 +1,55 @@
+@startuml 部署图
+
+skinparam rectangle {
+    BackgroundColor #f5f7fa
+    BorderColor #2c3e50
+}
+
+node "客户端" as Client {
+    [浏览器] as Browser
+}
+
+node "应用服务器" as AppServer {
+    rectangle "Flask 应用" {
+        [Vue 3 前端\n(静态文件)] as StaticFiles
+        [Flask 后端\n(Python)] as FlaskApp
+    }
+    rectangle "运行环境" {
+        [Python 3.10+] as Python
+        [Node.js 18+] as NodeJS
+    }
+}
+
+node "数据服务器" as DataServer {
+    database "SQLite 数据库" as SQLite {
+        frame "script_room.db" {
+            [14张数据表]
+        }
+    }
+}
+
+node "开发环境" as Dev {
+    [Git 仓库] as Git
+    [VS Code] as IDE
+}
+
+Browser --> StaticFiles : HTTP
+Browser --> FlaskApp : HTTP/REST
+
+StaticFiles --> FlaskApp : API 调用
+FlaskApp --> SQLite : SQL 查询
+Python --> FlaskApp
+NodeJS --> StaticFiles
+
+Git --> AppServer : 部署
+IDE --> Git : 推送
+
+note right of AppServer
+  开发环境单机部署
+  生产环境可拆分为：
+  - Nginx 反向代理
+  - Gunicorn WSGI 服务
+  - 独立数据库服务器
+end note
+
+@enduml

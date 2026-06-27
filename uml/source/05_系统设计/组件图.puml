@@ -1,0 +1,121 @@
+@startuml 组件图
+
+skinparam componentStyle rectangle
+
+package "前端组件" as FE {
+    [首页仪表盘] as Dashboard
+    [预约管理页] as BookingView
+    [拼车组队页] as CarpoolView
+    [场次运营页] as SessionView
+    [排班管理页] as ScheduleView
+    [离场结算页] as SettlementView
+    [评价管理页] as ReviewView
+    [会员积分页] as MemberView
+    [营收统计页] as StatsView
+    [剧本管理页] as ScriptView
+    [房间管理页] as RoomView
+    [DM管理页] as HostView
+    [库存管理页] as InventoryView
+    [登录页] as LoginView
+}
+
+package "后端模块" as BE {
+    component [认证模块] as Auth {
+        [登录/登出]
+    }
+    component [预约模块] as Booking {
+        [预约CRUD]
+        [签到到场]
+    }
+    component [拼车模块] as Carpool {
+        [发起/加入拼车]
+        [队伍管理]
+    }
+    component [场次模块] as Session {
+        [开场/结束]
+        [签到管理]
+    }
+    component [排班模块] as Schedule {
+        [排班CRUD]
+        [DM签到]
+    }
+    component [结算模块] as Settlement {
+        [费用计算]
+        [积分累计]
+    }
+    component [评价模块] as Review {
+        [评价CRUD]
+    }
+    component [会员模块] as Member {
+        [会员管理]
+        [充值/积分]
+    }
+    component [统计模块] as Statistics {
+        [数据聚合]
+        [报表生成]
+    }
+    component [剧本模块] as Script {
+        [剧本CRUD]
+    }
+    component [房间模块] as Room {
+        [房间CRUD]
+    }
+    component [DM模块] as Host {
+        [DM CRUD]
+    }
+    component [库存模块] as Inventory {
+        [库存CRUD]
+    }
+}
+
+package "公共组件" as Common {
+    [统一响应] as Response
+    [常量定义] as Constants
+    [异常处理] as Exceptions
+    [工具函数] as Utils
+}
+
+package "数据层" as Data {
+    [ORM模型] as Models
+    database "SQLite" as DB
+}
+
+Dashboard --> Statistics
+BookingView --> Booking
+CarpoolView --> Carpool
+SessionView --> Session
+ScheduleView --> Schedule
+SettlementView --> Settlement
+ReviewView --> Review
+MemberView --> Member
+StatsView --> Statistics
+ScriptView --> Script
+RoomView --> Room
+HostView --> Host
+InventoryView --> Inventory
+LoginView --> Auth
+
+Booking --> Common
+Carpool --> Common
+Session --> Common
+Settlement --> Common
+Member --> Common
+Statistics --> Common
+
+Booking --> Models
+Carpool --> Models
+Session --> Models
+Settlement --> Models
+Review --> Models
+Member --> Models
+Statistics --> Models
+Schedule --> Models
+Script --> Models
+Room --> Models
+Host --> Models
+Inventory --> Models
+Auth --> Models
+
+Models --> DB
+
+@enduml

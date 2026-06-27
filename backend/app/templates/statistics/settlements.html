@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}结算明细{% endblock %}
+{% block content %}
+<h2>结算明细 <a href="/statistics/" class="btn btn-warning">返回概览</a></h2>
+<div class="card">
+<table>
+<tr><th>ID</th><th>场次</th><th>总金额</th><th>折扣</th><th>实付</th><th>支付方式</th><th>积分</th><th>时间</th></tr>
+{% for s in settlements %}
+<tr>
+<td>{{ s.id }}</td>
+<td>{{ s.session_id }}</td>
+<td>¥{{ s.total_amount }}</td>
+<td>¥{{ s.discount }}</td>
+<td>¥{{ s.actual_amount }}</td>
+<td>{{ s.pay_method }}</td>
+<td>{{ s.points_earned }}</td>
+<td>{{ s.created_at.strftime('%m-%d %H:%M') if s.created_at else '' }}</td>
+</tr>
+{% endfor %}
+</table>
+</div>
+{% endblock %}

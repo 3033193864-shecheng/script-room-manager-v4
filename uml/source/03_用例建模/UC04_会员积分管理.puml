@@ -1,0 +1,55 @@
+@startuml UC04_会员积分管理
+
+actor "前台" as Receptionist
+participant "前端界面" as UI
+participant "会员控制器" as Ctrl
+participant "会员服务" as Svc
+participant "会员仓储" as Repo
+participant "积分仓储" as PointRepo
+database "数据库" as DB
+
+== 会员注册 ==
+Receptionist -> UI: 填写会员信息
+UI -> Ctrl: POST /member/create
+Ctrl -> Svc: create_member(data)
+Svc -> Repo: 创建会员
+Repo -> DB: INSERT INTO member
+DB --> Repo: member
+Repo --> Svc: member
+Svc --> Ctrl: 注册成功
+Ctrl --> UI: 重定向
+
+== 会员充值 ==
+Receptionist -> UI: 输入充值金额
+UI -> Ctrl: POST /member/{id}/recharge
+Ctrl -> Svc: recharge(member_id, amount)
+Svc -> Repo: 获取会员
+Repo -> DB: SELECT member
+DB --> Repo: member
+Repo --> Svc: member
+
+Svc -> Svc: 更新余额 += amount
+Svc -> Svc: 计算积分 change=int(amount)
+Svc -> Svc: 更新积分 total_points += change
+
+Svc -> Repo: 保存会员
+Repo -> DB: UPDATE member
+Svc -> PointRepo: 创建积分流水
+PointRepo -> DB: INSERT INTO point
+DB --> PointRepo: point_log
+PointRepo --> Svc: point_log
+Repo --> Svc: done
+Svc --> Ctrl: 充值成功
+Ctrl --> UI: 显示充值结果
+
+== 积分调整 ==
+Receptionist -> UI: 输入积分变动和原因
+UI -> Ctrl: POST /member/{id}/adjust_points
+Ctrl -> Svc: adjust_points(member_id, change, reason)
+Svc -> Repo: 获取会员
+Svc -> Svc: 更新积分 total_points += change
+Svc -> PointRepo: 创建积分流水
+Svc --> Ctrl: 调整成功
+Ctrl --> UI: 显示结果
+
+@enduml

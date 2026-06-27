@@ -1,0 +1,59 @@
+@startuml UC26_营收统计
+
+actor "店长" as Manager
+participant "前端界面" as UI
+participant "统计控制器" as Ctrl
+participant "统计服务" as Svc
+participant "结算仓储" as SettleRepo
+participant "场次仓储" as SessionRepo
+database "数据库" as DB
+
+== 查看统计概览 ==
+Manager -> UI: 点击营收统计
+UI -> Ctrl: GET /statistics/
+Ctrl -> Svc: get_overview()
+
+Svc -> SettleRepo: 查询总营收
+SettleRepo -> DB: SELECT SUM(actual_amount) FROM settlement
+DB --> SettleRepo: total_revenue
+SettleRepo --> Svc: total_revenue
+
+Svc -> SessionRepo: 查询完成场次数
+SessionRepo -> DB: SELECT COUNT(*) FROM session WHERE status='已结束'
+DB --> SessionRepo: count
+SessionRepo --> Svc: total_sessions
+
+Svc -> SessionRepo: 查询总人次
+SessionRepo -> DB: SELECT SUM(player_count) FROM session
+DB --> SessionRepo: total_players
+SessionRepo --> Svc: total_players
+
+Svc -> Svc: 计算人均消费 = total_revenue / total_players
+
+Svc -> SettleRepo: 查询近7天营收
+SettleRepo -> DB: SELECT date, SUM(actual_amount) GROUP BY date
+DB --> SettleRepo: daily_data
+SettleRepo --> Svc: daily_stats
+
+Svc -> SettleRepo: 查询支付方式分布
+SettleRepo -> DB: SELECT pay_method, SUM(actual_amount) GROUP BY pay_method
+DB --> SettleRepo: pay_data
+SettleRepo --> Svc: pay_data
+
+Svc --> Ctrl: overview_data
+Ctrl --> UI: 渲染统计页面
+UI --> Manager: 展示数据卡片和图表
+
+== 查看结算明细 ==
+Manager -> UI: 点击结算明细
+UI -> Ctrl: GET /statistics/settlements
+Ctrl -> Svc: get_settlements()
+Svc -> SettleRepo: 查询所有结算
+SettleRepo -> DB: SELECT * FROM settlement ORDER BY created_at DESC
+DB --> SettleRepo: settlements
+SettleRepo --> Svc: settlements
+Svc --> Ctrl: settlements
+Ctrl --> UI: 渲染明细表格
+UI --> Manager: 展示结算列表
+
+@enduml

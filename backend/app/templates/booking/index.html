@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}预约场次列表{% endblock %}
+{% block content %}
+<h2>预约场次 <a href="/booking/create" class="btn btn-primary">+ 新建预约</a></h2>
+<div class="card">
+<table>
+<tr><th>ID</th><th>场次</th><th>预约人</th><th>电话</th><th>人数</th><th>状态</th><th>操作</th></tr>
+{% for b in bookings %}
+<tr>
+<td>{{ b.id }}</td>
+<td>{{ b.session_id }}</td>
+<td>{{ b.player_name }}</td>
+<td>{{ b.phone }}</td>
+<td>{{ b.player_num }}</td>
+<td>
+{% if b.status == '已预约' %}<span class="badge badge-green">{{ b.status }}</span>
+{% elif b.status == '已到场' %}<span class="badge badge-blue">{{ b.status }}</span>
+{% else %}<span class="badge badge-red">{{ b.status }}</span>{% endif %}
+</td>
+<td class="actions">
+{% if b.status == '已预约' %}
+<form method="post" action="/booking/{{ b.id }}/arrive" style="display:inline"><button class="btn btn-success btn-sm">签到</button></form>
+<form method="post" action="/booking/{{ b.id }}/cancel" style="display:inline"><button class="btn btn-danger btn-sm">取消</button></form>
+{% endif %}
+</td>
+</tr>
+{% endfor %}
+</table>
+</div>
+{% endblock %}

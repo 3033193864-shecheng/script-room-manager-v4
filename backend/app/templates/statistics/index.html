@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}营收统计{% endblock %}
+{% block content %}
+<h2>营收统计</h2>
+<div class="stats-grid">
+<div class="stat-card"><div class="value">¥{{ "%.2f"|format(total_revenue) }}</div><div class="label">总营收</div></div>
+<div class="stat-card"><div class="value">{{ total_sessions }}</div><div class="label">完成场次</div></div>
+<div class="stat-card"><div class="value">{{ total_players }}</div><div class="label">接待人次</div></div>
+<div class="stat-card"><div class="value">¥{{ "%.2f"|format(avg_per_player) }}</div><div class="label">人均消费</div></div>
+</div>
+
+<div class="card">
+<h3>近7天营收</h3>
+<table>
+<tr><th>日期</th><th>营收</th><th>场次</th></tr>
+{% for d in daily_stats %}
+<tr><td>{{ d.date }}</td><td>¥{{ "%.2f"|format(d.revenue) }}</td><td>{{ d.sessions }}</td></tr>
+{% endfor %}
+</table>
+</div>
+
+<div class="card">
+<h3>支付方式分布</h3>
+<table>
+<tr><th>支付方式</th><th>金额</th></tr>
+{% for p in pay_data %}
+<tr><td>{{ p.method }}</td><td>¥{{ "%.2f"|format(p.amount) }}</td></tr>
+{% endfor %}
+</table>
+</div>
+
+<a href="/statistics/settlements" class="btn btn-primary">查看结算明细</a>
+{% endblock %}

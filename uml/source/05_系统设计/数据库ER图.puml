@@ -1,0 +1,191 @@
+@startuml 数据库ER图
+
+skinparam linetype ortho
+
+entity "player" as player {
+    * id : INT <<PK>>
+    --
+    nickname : VARCHAR(50)
+    * phone : VARCHAR(20) <<UK>>
+    gender : VARCHAR(4)
+    note : VARCHAR(200)
+    created_at : DATETIME
+    updated_at : DATETIME
+}
+
+entity "member" as member {
+    * id : INT <<PK>>
+    --
+    name : VARCHAR(50)
+    * phone : VARCHAR(20) <<UK>>
+    level : VARCHAR(20)
+    balance : FLOAT
+    total_points : INT
+    gender : VARCHAR(4)
+    created_at : DATETIME
+    updated_at : DATETIME
+}
+
+entity "host" as host {
+    * id : INT <<PK>>
+    --
+    name : VARCHAR(50)
+    phone : VARCHAR(20)
+    skill_tags : VARCHAR(200)
+    status : VARCHAR(10)
+    created_at : DATETIME
+    updated_at : DATETIME
+}
+
+entity "room" as room {
+    * id : INT <<PK>>
+    --
+    name : VARCHAR(50)
+    room_type : VARCHAR(20)
+    * capacity : INT
+    status : VARCHAR(10)
+    created_at : DATETIME
+    updated_at : DATETIME
+}
+
+entity "script" as script {
+    * id : INT <<PK>>
+    --
+    title : VARCHAR(100)
+    script_type : VARCHAR(20)
+    player_count : VARCHAR(20)
+    difficulty : VARCHAR(10)
+    duration : INT
+    price : FLOAT
+    created_at : DATETIME
+    updated_at : DATETIME
+}
+
+entity "session" as session {
+    * id : INT <<PK>>
+    --
+    script_id : INT <<FK>>
+    room_id : INT <<FK>>
+    host_id : INT <<FK>>
+    start_time : DATETIME
+    end_time : DATETIME
+    status : VARCHAR(20)
+    player_count : INT
+    created_at : DATETIME
+    updated_at : DATETIME
+}
+
+entity "booking" as booking {
+    * id : INT <<PK>>
+    --
+    session_id : INT <<FK>>
+    player_id : INT <<FK>>
+    member_id : INT <<FK>>
+    team_id : INT <<FK>>
+    player_name : VARCHAR(50)
+    phone : VARCHAR(20)
+    player_num : INT
+    status : VARCHAR(20)
+    created_at : DATETIME
+    updated_at : DATETIME
+}
+
+entity "team" as team {
+    * id : INT <<PK>>
+    --
+    session_id : INT <<FK>>
+    leader_name : VARCHAR(50)
+    target_num : INT
+    current_num : INT
+    status : VARCHAR(20)
+    created_at : DATETIME
+    updated_at : DATETIME
+}
+
+entity "schedule" as schedule {
+    * id : INT <<PK>>
+    --
+    host_id : INT <<FK>>
+    room_id : INT <<FK>>
+    work_date : DATE
+    shift : VARCHAR(20)
+    status : VARCHAR(20)
+    created_at : DATETIME
+    updated_at : DATETIME
+}
+
+entity "review" as review {
+    * id : INT <<PK>>
+    --
+    session_id : INT <<FK>>
+    reviewer_name : VARCHAR(50)
+    rating : INT
+    content : TEXT
+    created_at : DATETIME
+    updated_at : DATETIME
+}
+
+entity "inventory" as inventory {
+    * id : INT <<PK>>
+    --
+    script_id : INT <<FK>>
+    item_name : VARCHAR(100)
+    quantity : INT
+    status : VARCHAR(20)
+    created_at : DATETIME
+    updated_at : DATETIME
+}
+
+entity "settlement" as settlement {
+    * id : INT <<PK>>
+    --
+    session_id : INT <<FK>>
+    total_amount : FLOAT
+    discount : FLOAT
+    actual_amount : FLOAT
+    pay_method : VARCHAR(20)
+    points_earned : INT
+    note : VARCHAR(200)
+    created_at : DATETIME
+    updated_at : DATETIME
+}
+
+entity "point" as point {
+    * id : INT <<PK>>
+    --
+    member_id : INT <<FK>>
+    change_amount : INT
+    reason : VARCHAR(100)
+    balance_after : INT
+    created_at : DATETIME
+    updated_at : DATETIME
+}
+
+entity "statistics" as statistics {
+    * id : INT <<PK>>
+    --
+    stat_date : DATE
+    session_count : INT
+    player_count : INT
+    total_revenue : FLOAT
+    avg_per_player : FLOAT
+    created_at : DATETIME
+    updated_at : DATETIME
+}
+
+script ||--o{ session
+room ||--o{ session
+host ||--o{ session
+session ||--o{ booking
+player ||--o{ booking
+member ||--o{ booking
+team ||--o{ booking
+session ||--o{ team
+host ||--o{ schedule
+room ||--o{ schedule
+session ||--o{ settlement
+session ||--o{ review
+script ||--o{ inventory
+member ||--o{ point
+
+@enduml

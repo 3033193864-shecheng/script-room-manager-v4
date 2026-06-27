@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}排班管理{% endblock %}
+{% block content %}
+<h2>排班管理 <a href="/schedule/create" class="btn btn-primary">+ 新建排班</a></h2>
+<div class="card">
+<table>
+<tr><th>ID</th><th>DM</th><th>房间</th><th>日期</th><th>班次</th><th>状态</th><th>操作</th></tr>
+{% for s in schedules %}
+<tr>
+<td>{{ s.id }}</td>
+<td>{{ s.host.name if s.host else '-' }}</td>
+<td>{{ s.room.name if s.room else '-' }}</td>
+<td>{{ s.work_date }}</td>
+<td>{{ s.shift }}</td>
+<td>
+{% if s.status == '已排班' %}<span class="badge badge-green">{{ s.status }}</span>
+{% elif s.status == '已签到' %}<span class="badge badge-blue">{{ s.status }}</span>
+{% else %}<span class="badge badge-yellow">{{ s.status }}</span>{% endif %}
+</td>
+<td class="actions">
+{% if s.status == '已排班' %}
+<form method="post" action="/schedule/{{ s.id }}/checkin" style="display:inline"><button class="btn btn-success btn-sm">签到</button></form>
+{% elif s.status == '已签到' %}
+<form method="post" action="/schedule/{{ s.id }}/done" style="display:inline"><button class="btn btn-primary btn-sm">完成</button></form>
+{% endif %}
+<form method="post" action="/schedule/{{ s.id }}/delete" style="display:inline"><button class="btn btn-danger btn-sm">删除</button></form>
+</td>
+</tr>
+{% endfor %}
+</table>
+</div>
+{% endblock %}

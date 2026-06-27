@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}新建预约{% endblock %}
+{% block content %}
+<h2>新建预约</h2>
+<div class="card">
+<form method="post">
+<div class="form-group"><label>选择场次</label>
+<select name="session_id">
+{% for s in sessions %}<option value="{{ s.id }}">场次{{ s.id }} - 剧本{{ s.script_id }}</option>{% endfor %}
+</select></div>
+<div class="form-group"><label>预约人姓名</label><input name="player_name" required></div>
+<div class="form-group"><label>联系电话</label><input name="phone" required></div>
+<div class="form-group"><label>预约人数</label><input name="player_num" type="number" value="1" min="1"></div>
+<div class="form-group"><label>关联会员(可选)</label>
+<select name="member_id"><option value="">无</option>
+{% for m in members %}<option value="{{ m.id }}">{{ m.name }} ({{ m.phone }})</option>{% endfor %}
+</select></div>
+<button class="btn btn-primary">确认预约</button>
+<a href="/booking/" class="btn btn-warning">返回</a>
+</form>
+</div>
+{% endblock %}

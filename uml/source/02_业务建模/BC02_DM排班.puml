@@ -1,0 +1,32 @@
+@startuml BC02_DM排班
+
+left to right direction
+skinparam packageStyle rectangle
+
+actor "店长" as Manager
+actor "DM" as DM
+actor "前台" as Receptionist
+
+rectangle "BC02 DM排班" {
+    usecase "创建排班" as UC01
+    usecase "查看排班表" as UC02
+    usecase "修改排班" as UC03
+    usecase "删除排班" as UC04
+    usecase "DM签到" as UC05
+    usecase "标记完成" as UC06
+}
+
+Manager --> UC01
+Manager --> UC02
+Manager --> UC03
+Manager --> UC04
+
+DM --> UC02
+DM --> UC05
+
+Receptionist --> UC02
+
+UC05 ..> UC02 : <<include>>
+UC06 ..> UC05 : <<extend>>
+
+@enduml

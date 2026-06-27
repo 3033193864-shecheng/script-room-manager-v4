@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}拼车组队{% endblock %}
+{% block content %}
+<h2>拼车组队 <a href="/carpool/create" class="btn btn-primary">+ 发起拼车</a></h2>
+<div class="card">
+<table>
+<tr><th>ID</th><th>场次</th><th>队长</th><th>当前/目标</th><th>状态</th><th>操作</th></tr>
+{% for t in teams %}
+<tr>
+<td>{{ t.id }}</td>
+<td>{{ t.session_id }}</td>
+<td>{{ t.leader_name }}</td>
+<td>{{ t.current_num }}/{{ t.target_num }}</td>
+<td>
+{% if t.status == '招募中' %}<span class="badge badge-green">{{ t.status }}</span>
+{% elif t.status == '已满员' %}<span class="badge badge-yellow">{{ t.status }}</span>
+{% else %}<span class="badge badge-red">{{ t.status }}</span>{% endif %}
+</td>
+<td class="actions">
+{% if t.status == '招募中' %}
+<a href="/carpool/{{ t.id }}/join" class="btn btn-success btn-sm">加入</a>
+<form method="post" action="/carpool/{{ t.id }}/close" style="display:inline"><button class="btn btn-danger btn-sm">结束</button></form>
+{% endif %}
+</td>
+</tr>
+{% endfor %}
+</table>
+</div>
+{% endblock %}

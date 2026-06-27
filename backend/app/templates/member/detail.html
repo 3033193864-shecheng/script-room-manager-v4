@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}会员详情{% endblock %}
+{% block content %}
+<h2>会员详情 - {{ member.name }}</h2>
+<div class="card">
+<table>
+<tr><td>姓名</td><td>{{ member.name }}</td></tr>
+<tr><td>电话</td><td>{{ member.phone }}</td></tr>
+<tr><td>等级</td><td>{{ member.level }}</td></tr>
+<tr><td>余额</td><td>¥{{ member.balance }}</td></tr>
+<tr><td>累计积分</td><td>{{ member.total_points }}</td></tr>
+</table>
+
+<h3 style="margin-top:16px">充值</h3>
+<form method="post" action="/member/{{ member.id }}/recharge" class="card">
+<div class="form-group"><label>充值金额</label><input name="amount" type="number" step="0.01" min="1" required></div>
+<button class="btn btn-primary">充值</button>
+</form>
+
+<h3 style="margin-top:16px">积分调整</h3>
+<form method="post" action="/member/{{ member.id }}/adjust_points" class="card">
+<div class="form-group"><label>积分变动(正数增加/负数扣减)</label><input name="change_amount" type="number" required></div>
+<div class="form-group"><label>原因</label>
+<select name="reason"><option>手动调整</option><option>签到</option><option>兑换</option><option>消费获得</option></select></div>
+<button class="btn btn-primary">调整</button>
+</form>
+
+<h3 style="margin-top:16px">积分流水</h3>
+<table>
+<tr><th>时间</th><th>变动</th><th>原因</th><th>余额</th></tr>
+{% for p in points %}
+<tr>
+<td>{{ p.created_at.strftime('%m-%d %H:%M') if p.created_at else '' }}</td>
+<td>{{ p.change_amount }}</td>
+<td>{{ p.reason }}</td>
+<td>{{ p.balance_after }}</td>
+</tr>
+{% endfor %}
+</table>
+<a href="/member/" class="btn btn-warning">返回</a>
+</div>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}加入拼车{% endblock %}
+{% block content %}
+<h2>加入拼车 - {{ team.leader_name }}的队伍 ({{ team.current_num }}/{{ team.target_num }})</h2>
+<div class="card">
+<form method="post">
+<div class="form-group"><label>姓名</label><input name="player_name" required></div>
+<div class="form-group"><label>电话</label><input name="phone" required></div>
+<div class="form-group"><label>加入人数</label><input name="join_num" type="number" value="1" min="1"></div>
+<button class="btn btn-primary">确认加入</button>
+<a href="/carpool/" class="btn btn-warning">返回</a>
+</form>
+</div>
+{% endblock %}

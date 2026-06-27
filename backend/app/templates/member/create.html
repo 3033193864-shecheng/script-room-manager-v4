@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}新增会员{% endblock %}
+{% block content %}
+<h2>新增会员</h2>
+<div class="card">
+<form method="post">
+<div class="form-group"><label>姓名</label><input name="name" required></div>
+<div class="form-group"><label>电话</label><input name="phone" required></div>
+<div class="form-group"><label>性别</label>
+<select name="gender"><option value="">未填写</option><option>男</option><option>女</option></select></div>
+<div class="form-group"><label>会员等级</label>
+<select name="level"><option>普通会员</option><option>银卡会员</option><option>金卡会员</option><option>钻石会员</option></select></div>
+<button class="btn btn-primary">确认添加</button>
+<a href="/member/" class="btn btn-warning">返回</a>
+</form>
+</div>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}结算详情{% endblock %}
+{% block content %}
+<h2>结算详情 #{{ settlement.id }}</h2>
+<div class="card">
+<table>
+<tr><td>场次ID</td><td>{{ settlement.session_id }}</td></tr>
+<tr><td>总金额</td><td>¥{{ settlement.total_amount }}</td></tr>
+<tr><td>折扣</td><td>¥{{ settlement.discount }}</td></tr>
+<tr><td>实付金额</td><td>¥{{ settlement.actual_amount }}</td></tr>
+<tr><td>支付方式</td><td>{{ settlement.pay_method }}</td></tr>
+<tr><td>获得积分</td><td>{{ settlement.points_earned }}</td></tr>
+<tr><td>备注</td><td>{{ settlement.note or '-' }}</td></tr>
+<tr><td>创建时间</td><td>{{ settlement.created_at }}</td></tr>
+</table>
+<a href="/settlement/" class="btn btn-warning">返回</a>
+</div>
+{% endblock %}

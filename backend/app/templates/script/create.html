@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}新增剧本{% endblock %}
+{% block content %}
+<h2>新增剧本</h2>
+<div class="card">
+<form method="post">
+<div class="form-group"><label>剧本名</label><input name="title" required></div>
+<div class="form-group"><label>类型</label>
+<select name="script_type"><option>推理</option><option>情感</option><option>恐怖</option><option>密室</option><option>阵营</option></select></div>
+<div class="form-group"><label>人数</label><input name="player_count" placeholder="如6-8人"></div>
+<div class="form-group"><label>难度</label>
+<select name="difficulty"><option>简单</option><option>中等</option><option>困难</option></select></div>
+<div class="form-group"><label>时长(分钟)</label><input name="duration" type="number"></div>
+<div class="form-group"><label>单价(元)</label><input name="price" type="number" step="0.01"></div>
+<button class="btn btn-primary">确认添加</button>
+<a href="/script/" class="btn btn-warning">返回</a>
+</form>
+</div>
+{% endblock %}

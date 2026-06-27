@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}会员积分{% endblock %}
+{% block content %}
+<h2>会员管理 <a href="/member/create" class="btn btn-primary">+ 新增会员</a></h2>
+<div class="card">
+<table>
+<tr><th>ID</th><th>姓名</th><th>电话</th><th>等级</th><th>余额</th><th>积分</th><th>操作</th></tr>
+{% for m in members %}
+<tr>
+<td>{{ m.id }}</td>
+<td>{{ m.name }}</td>
+<td>{{ m.phone }}</td>
+<td><span class="badge badge-blue">{{ m.level }}</span></td>
+<td>¥{{ m.balance }}</td>
+<td>{{ m.total_points }}</td>
+<td>
+<a href="/member/{{ m.id }}" class="btn btn-primary btn-sm">详情</a>
+</td>
+</tr>
+{% endfor %}
+</table>
+</div>
+{% endblock %}

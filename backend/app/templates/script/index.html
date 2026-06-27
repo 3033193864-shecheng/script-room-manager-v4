@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}剧本管理{% endblock %}
+{% block content %}
+<h2>剧本管理 <a href="/script/create" class="btn btn-primary">+ 新增剧本</a></h2>
+<div class="card">
+<table>
+<tr><th>ID</th><th>剧本名</th><th>类型</th><th>人数</th><th>难度</th><th>时长</th><th>单价</th><th>操作</th></tr>
+{% for s in scripts %}
+<tr>
+<td>{{ s.id }}</td>
+<td>{{ s.title }}</td>
+<td>{{ s.script_type }}</td>
+<td>{{ s.player_count }}</td>
+<td>{{ s.difficulty }}</td>
+<td>{{ s.duration }}分钟</td>
+<td>¥{{ s.price }}</td>
+<td class="actions">
+<a href="/script/{{ s.id }}/edit" class="btn btn-primary btn-sm">编辑</a>
+<form method="post" action="/script/{{ s.id }}/delete" style="display:inline"><button class="btn btn-danger btn-sm">删除</button></form>
+</td>
+</tr>
+{% endfor %}
+</table>
+</div>
+{% endblock %}

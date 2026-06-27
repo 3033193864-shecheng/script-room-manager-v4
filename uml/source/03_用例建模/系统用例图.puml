@@ -1,0 +1,79 @@
+@startuml 系统用例图
+
+left to right direction
+skinparam packageStyle rectangle
+
+actor "顾客" as Customer
+actor "会员" as Member
+actor "DM" as DM
+actor "前台" as Receptionist
+actor "店长" as Manager
+
+rectangle "剧本杀&密室门店综合管理系统" {
+    
+    usecase "UC01 登录系统" as UC01
+    usecase "UC02 浏览可预约场次" as UC02
+    usecase "UC03 预约场次" as UC03
+    usecase "UC04 会员积分管理" as UC04
+    usecase "UC05 拼车组队" as UC05
+    usecase "UC06 签到到场" as UC06
+    usecase "UC07 开场" as UC07
+    usecase "UC08 结束场次" as UC08
+    usecase "UC09 离场结算" as UC09
+    usecase "UC10 提交评价" as UC10
+    usecase "UC11 发起拼车" as UC11
+    usecase "UC12 加入拼车" as UC12
+    usecase "UC13 会员充值" as UC13
+    usecase "UC14 积分兑换" as UC14
+    usecase "UC15 排班管理" as UC15
+    usecase "UC16 DM签到" as UC16
+    usecase "UC17 剧本管理" as UC17
+    usecase "UC18 房间管理" as UC18
+    usecase "UC19 DM管理" as UC19
+    usecase "UC20 库存管理" as UC20
+    usecase "UC21 排班管理" as UC21
+    usecase "UC22 营收统计" as UC22
+    usecase "UC23 导出报表" as UC23
+    usecase "UC24 取消预约" as UC24
+}
+
+Customer --> UC02
+Customer --> UC03
+Customer --> UC05
+Customer --> UC06
+Customer --> UC10
+Customer --> UC11
+Customer --> UC12
+
+Member --> UC02
+Member --> UC03
+Member --> UC04
+Member --> UC13
+Member --> UC14
+
+DM --> UC01
+DM --> UC07
+DM --> UC08
+DM --> UC16
+
+Receptionist --> UC01
+Receptionist --> UC03
+Receptionist --> UC06
+Receptionist --> UC09
+Receptionist --> UC24
+
+Manager --> UC01
+Manager --> UC15
+Manager --> UC17
+Manager --> UC18
+Manager --> UC19
+Manager --> UC20
+Manager --> UC21
+Manager --> UC22
+Manager --> UC23
+
+UC03 ..> UC02 : <<include>>
+UC09 ..> UC08 : <<include>>
+UC12 ..> UC11 : <<extend>>
+
+@enduml

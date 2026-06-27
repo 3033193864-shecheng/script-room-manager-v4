@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}编辑DM{% endblock %}
+{% block content %}
+<h2>编辑DM</h2>
+<div class="card">
+<form method="post">
+<div class="form-group"><label>姓名</label><input name="name" value="{{ host.name }}" required></div>
+<div class="form-group"><label>电话</label><input name="phone" value="{{ host.phone or '' }}"></div>
+<div class="form-group"><label>擅长标签</label><input name="skill_tags" value="{{ host.skill_tags or '' }}"></div>
+<div class="form-group"><label>状态</label>
+<select name="status">
+<option {% if host.status=='在岗' %}selected{% endif %}>在岗</option>
+<option {% if host.status=='休息' %}selected{% endif %}>休息</option>
+<option {% if host.status=='离职' %}selected{% endif %}>离职</option>
+</select></div>
+<button class="btn btn-primary">保存修改</button>
+<a href="/host/" class="btn btn-warning">返回</a>
+</form>
+</div>
+{% endblock %}
